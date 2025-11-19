@@ -1,0 +1,55 @@
+{% extends 'games/base.html' %}
+
+{% block content %}
+
+<section class="game-backstory">
+    <div class="back-story">
+        <p class="text-alic-b">❝ Gam<span style="color: rgba(0, 255, 13, 0.712);">Evol</span> - Платформа для знакомства с играми ❞</p>
+    </div>
+</section>
+
+<section class="game-backstory">
+    <div class="gamevol_about">
+        <p class="logo-about"> Gam<span style="color: rgba(0, 255, 13, 0.712);">Evol</span> </p>
+        <p class="text-alic-b"> Данная платформа предоставляет возможность погрузиться в просторы игрового мира</p>
+
+        <p class="text-alic-b"> Насчитывает более: <span style="color: rgba(0, 255, 13, 0.712)"> {{ game_count }}</span> игр</p>
+        <p class="text-alic-b"> Насчитывает более: <span style="color: rgba(0, 255, 13, 0.712)"> {{ creator_count }}</span> разработчиков </p>
+         <p class="text-alic-b"> Насчитывает более: <span style="color: rgba(0, 255, 13, 0.712)"> {{ creator_count }}</span> категорий </p>
+    </div>
+</section>
+
+
+<section class="category-section"> 
+
+    <div class="section-header_container"> 
+        <h2 class="section-title"> Популярные разработчики  </h2>
+    </div>
+
+    <div class="category-grid-container">
+        {% for creator in creators %}
+
+        <div class="creator-card">
+            <div class="creator-poster">
+                <div class="creator-placeholder">
+                    <img class="poster-creator" src="{{ game.media.url }}" alt="Фото разработчика {{ game.poster}}">
+                </div>
+            </div>
+            <div class=creator-info">
+                <h3 class="creator">{{ creator.first_name }} {{creator.last_name}}</h3>
+                <a href="{{creator.get_absolute_url }} " class="btn-details"> Подробнее </a>
+            </div>
+        </div>
+
+        {% endfor %}
+    </div>
+
+</section>
+
+<section class="about-academy-top">
+    <div class="about-academy">
+        <i class="thanks-you"> Большое спасибо преподавателю - Олегу Тимашевскому, за все знания, которые я получил во время обучения в Academy TOP </i>
+    </div>
+</section>
+
+{% endblock content %}

@@ -1,0 +1,17 @@
+{% extends 'games/base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="container-game-creators-card">
+    <div class="container-game-creators">
+        <div class="block-header-content">
+            <div class="avatar_creators"> {{ creator.photo }} </div>
+        </div>
+        <div class="content-creators"> 
+            <div class="name-creators-and-first"> {{ creator.first_name }} {{ creator.last_name }} </div>
+            <div class="birthday-creator"> {{ creator.birth_date }}</div>
+            <div class="biografy-creator"> {{ creator.biography }} </div>
+        </div>
+    </div>
+</section>
+{% endblock content %}

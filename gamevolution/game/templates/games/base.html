@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} | GamEvol</title>
+    <link rel="stylesheet" href="{% static 'game/css/styles.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+{% block mainmenu %}
+<header class="site-header">
+        <div class="container">
+            <div class="logo" href="% url 'home' %">
+                Gam<span style="color: rgb(0, 255, 13);">Evol</span>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="{% url 'home' %}" class="logo_title"> Главная </a></li>
+                    <li><a href="{% url 'game_all' %}" class="logo_title"> Игры </a></li>
+
+                    {% if user.is_authenticated %} 
+                        <li><span class="logo_title"> Привет, {{ user.username }}!</span></li>
+                        <li> <a href="{% url 'logout' %}" class="logo_title"> Выйти </a></li>
+                    {% else %}
+                        <li><a href="{% url 'login' %}" class="logo_title">Войти</a></li>
+                        <li><a href="{% url 'singup' %}" class="logo_title">Регистрация</a></li>
+                    {% endif %}
+
+                </ul>
+            </nav>
+        </div>
+    </header>
+    {% endblock mainmenu %}
+
+    
+        <main class="main-content">
+        {% block content %}{% endblock content %}
+        </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo"> Gam<span style="color: rgb(0, 255, 13);">Evol</span></div>
+                </div>
+                <div class="footer-links">
+                    <a href="{% url 'about' %}" class="logo_title"> О сайте </a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p class="c-ejka">© 2025 GamEvol. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

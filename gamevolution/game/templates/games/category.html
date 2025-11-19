@@ -1,0 +1,32 @@
+{% extends 'games/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container-category">
+    <div class="sections-name-category"> Игры в Категории: <span class="name-category-c"> {{ category.name }} </span>  </div>
+</div>
+
+<section class="game-section"> 
+
+    <div class="game-grid_container">
+        {% for game in category_filters %}
+
+        <div class="game-card">
+            <div class="game-poster">
+                <div class="game-placeholder"> 
+                    {% if game.poster %}
+                        <img class="poster-game" src="{{ game.poster.url }}" alt="Постер игры {{ game.poster }}">
+                    {% else %}
+                        <img src="#" alt="Фото отсутствует">
+                    {% endif %}
+                </div>
+            </div>
+            <div class=game-info">
+                <h3 class="game-title">{{ game.title|truncatewords:3  }}</h3>
+                <a href="{{ game.get_absolute_url }} " class="btn-details"> Подробнее </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock content %}

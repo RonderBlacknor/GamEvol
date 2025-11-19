@@ -1,0 +1,97 @@
+{% extends 'games/base.html' %}
+
+{% block content %}
+<!-- Секция Цитаты -->
+
+<!-- Секция игр -->
+<section class="game-section"> 
+    <!-- строка с игр -->
+    <div class="section-header_container"> 
+        <h2 class="section-title">Недавние игры</h2>
+    </div>
+
+    <div class="game-grid_container">
+        {% for game in games %}
+        <div class="game-card">
+            <div class="game-poster">
+                <div class="game-placeholder"> 
+                    {% if game.poster %}
+                        <img class="poster-game" src="{{ game.poster.url }}" alt="Постер игры {{ game.poster }}">
+                    {% else %}
+                        <img src="#" alt="Фото отсутствует">
+                    {% endif %}
+                </div>
+            </div>
+            <div class=game-info">
+                <h3 class="game-title">{{ game.title|truncatewords:3  }}</h3>
+                <a href="{{ game.get_absolute_url }} " class="btn-details"> Подробнее </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="event-section"> 
+    <!-- строка с игр -->
+    <div class="section-event_header"> 
+        <h2 class="section-title-event"> События </h2>
+    </div>
+
+    <div class="event-grid-container">
+        <div class="event-poster">
+            <img class="event-poster" src="media/poster/banner_chrismas.jpg"> </img>
+        </div> 
+        <div class="event-info">
+            <h3 class="event-title"> Новый год! </h3>
+            <i class="event-discription"> Совсем скоро Новый год и для такого события идеально пойдет категория...! </i>
+            <a href="#" class="btn-details"> О Событии </a>
+        </div>
+    </div>
+
+</section>
+
+<section class="category-section"> 
+
+    <div class="section-header_container"> 
+        <h2 class="section-title"> Недавние Категории </h2>
+    </div>
+
+    <div class="category-grid-container">
+        {% for category in categorys %}
+
+        <a href="{% url 'category' category.id %}" class="category-card">
+            <h3 class="category-title">{{ category.name }}</h3>
+        </a>
+
+        {% endfor %}
+    </div>
+
+</section>
+
+<section class="category-section"> 
+
+    <div class="section-header_container"> 
+        <h2 class="section-title"> Разработчики  </h2>
+    </div>
+
+    <div class="category-grid-container">
+        {% for creator in creators %}
+
+        <div class="creator-card">
+            <div class="creator-poster">
+                <div class="creator-placeholder">
+                    <img class="poster-creator" src="{{ game.media.url }}" alt="Фото разработчика {{ game.poster}}">
+                </div>
+            </div>
+            <div class=creator-info">
+                <h3 class="creator">{{ creator.first_name }} {{creator.last_name}}</h3>
+                <a href="{{creator.get_absolute_url }} " class="btn-details"> Подробнее </a>
+            </div>
+        </div>
+
+        {% endfor %}
+    </div>
+
+</section>
+
+{% endblock content %}

@@ -1,0 +1,58 @@
+{% extends 'games/base.html' %}
+
+{% block content %}
+<div class="game-all">
+    <section class="category-section"> 
+
+    <div class="section-header_container"> 
+        <h2 class="section-title"> Все Категории </h2>
+    </div>
+
+    <div class="category-grid-container">
+        {% for category in categorys %}
+
+        <a href="{% url 'category' category.id %}" class="category-card">
+            <h3 class="category-title">{{ category.name }}</h3>
+        </a>
+
+        {% endfor %}
+    </div>
+
+</section>
+
+
+<section class="game-section"> 
+    <!-- строка с игр -->
+    <div class="section-header_container"> 
+        <h2 class="section-title"> Все игры</h2>
+    </div>
+
+    <div class="game-grid_container">
+        {% for game in page_obj %}
+        <div class="game-card">
+            <div class="game-poster">
+                <div class="game-placeholder"> 
+                    {% if game.poster %}
+                        <img class="poster-game" src="{{ game.poster.url }}" alt="Постер игры {{ game.poster }}">
+                    {% else %}
+                        <img src="#" alt="Фото отсутствует">
+                    {% endif %}
+                </div>
+            </div>
+            <div class=game-info">
+                <h3 class="game-title">{{ game.title|truncatewords:3  }}</h3>
+                <a href="{{ game.get_absolute_url }} " class="btn-details"> Подробнее </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% if page_obj.has_other_pages %}
+        {% include 'games/includes/pagination.html'%}
+    {% endif %}
+    
+</section>
+</div>
+
+
+{% endblock content %}
