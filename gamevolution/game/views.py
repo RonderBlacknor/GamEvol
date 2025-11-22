@@ -16,8 +16,8 @@ menu = [
 
 def index(request):
     game = Game.objects.order_by('-time_create').all()[:7]
-    category = Category.objects.all()[:4]
-    creator = Creator.objects.all()[:4]
+    category = Category.objects.all()[:7]
+    creator = Creator.objects.all()[:7]
 
     param = {
         'menu': menu,
@@ -28,8 +28,22 @@ def index(request):
     }
     return render(request, 'games/index.html', context=param )
 
+
+def events(request): 
+
+    
+    param = {
+        'menu': menu, 
+        'categorys': category,
+        'title': "Новый год на GamEvol!",
+    }
+
+    return render(request, 'games/event.html', context=param)
+
 def show_game(request, game_id): 
     game = get_object_or_404(Game, pk=game_id)
+    creator = Creator.objects.all()[:7]
+    
     reviews = game.reviews.all()
 
 
@@ -52,6 +66,7 @@ def show_game(request, game_id):
         'menu': menu, 
         'title': game.title, 
         'game': game,
+        'creators': creator,
         'form': form, 
     }
 
@@ -80,12 +95,12 @@ def about(request):
     game_count = Game.objects.filter(is_published=True).count()
     creator_count = Creator.objects.count()
     category_count = Category.objects.count()
-    creator = Creator.objects.all()[:5]
+    creator = Creator.objects.all()
 
     param = {
         'menu': menu,
         'title': 'О сайте', 
-        'movie_count': game_count,
+        'game_count': game_count,
         'creator_count': creator_count,
         'creators': creator,
         'category_count': category_count,
@@ -120,8 +135,10 @@ def game_all(request):
 
 def creator_show(request, creator_id): 
     creator = get_object_or_404(Creator, pk=creator_id)
+    creator_filter = Game.objects.filter(creator=creator) 
 
     param = {
+        'creator_filters': creator_filter,
         'menu': menu, 
         'title': creator.first_name, 
         'creator': creator, 

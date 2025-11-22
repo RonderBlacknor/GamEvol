@@ -25,7 +25,7 @@
             <div class="description-game">
                 <div class="game-placeholder"> 
                     {% if game.poster %}
-                        <img class="poster-game" src="{{ game.poster.url }}" alt="Постер игры {{ game.poster }}">
+                        <img class="poster-game-d" src="{{ game.poster.url }}" alt="Постер игры {{ game.poster }}">
                     {% else %}
                         <img src="#" alt="Фото отсутствует">
                     {% endif %}
@@ -38,9 +38,19 @@
             <div class="rating-game"> Рейтинг: {{ game.rating }} </div>
             <div class="rating-game"> Выход игры: {{ game.release_year }} </div>
         </div>
-        
+
+        <div class="section-title"> Скриншоты из игры: </div>
+        <div class="container_screenshot">
+            <img class="screenshot" src="{{ game.screen_shot_1.url }}" alt="Постер игры {{ game.screen_shot_1 }}">
+            <img class="screenshot" src="{{ game.screen_shot_2.url }}" alt="Постер игры {{ game.screen_shot_2 }}">
+            <img class="screenshot" src="{{ game.screen_shot_3.url }}" alt="Постер игры {{ game.screen_shot_3 }}">
+        </div>
+        <div class="rating-and-release">
+            <div class="rating-game"> Платформа: {{ game.platform }} </div>
+            <div class="rating-game"> Место на диске: {{ game.memory }} </div>
+        </div>
         <div class="creator-info-container">
-            <a class="creator-info"  href="#" > {{ game.creator }} <a>
+            <a class="creator-info" href="{{ creator.get_absolute_url }} "> {{ game.creator }} <a>
         </div>
 
         <div class="game-details-dowland">

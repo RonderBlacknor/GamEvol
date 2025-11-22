@@ -176,12 +176,6 @@ body{
     justify-content: center;
 }
 
-.poster-placeholder {
-    color: var(--gray);
-    font-size: 50px;
-    opacity: 0.3;
-}
-
 .game-info {
     padding: 20px;
 }
@@ -494,10 +488,10 @@ body{
 
 /* Работа с Разработчиками как список */
 
-.category-grid-container{
+.creator-grid-container{
 
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
     gap: 25px;
     margin: 60px;
     padding: 10px;
@@ -521,11 +515,12 @@ body{
 }
 
 .creator-poster {
-    height: 150px;
+    height: 350px;
     background-color:  rgba(61, 132, 80, 0.80);
     display: flex;
     align-items: center;
     justify-content: center;
+    object-fit: contain;
 }
 
 .poster-placeholder {
@@ -560,10 +555,14 @@ body{
     flex-direction: row;
 }
 
+.creator-game_i{
+    border-radius: 2px;
+}
+.creator-game{
+    border-radius: 50px;
+}
 .avatar_creators{
-    background-color: rgba(116, 229, 146, 0.416) ;
-    padding: 220px 120px;
-    margin: 20px;
+    padding: 30px;
     border-radius: 15px;
 }
 
@@ -592,4 +591,35 @@ body{
     font-size: 18px;
     margin-top: 20px;
     color: rgba(240, 248, 255, 0.857);
+}
+
+/* Логаут и регистация  */
+
+
+.container-login{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+.container_screenshot{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 30px;
+    padding: 20px;
+}
+
+.screenshot{
+    height: 250px;
+    background-color:  rgba(61, 132, 80, 0.80);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+}
+
+.poster-game-d{
+    border-radius: 10px;
 }

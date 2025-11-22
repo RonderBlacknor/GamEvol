@@ -6,7 +6,7 @@ from .models import Category, Game, Creator, Character
 class GameAdmin(admin.ModelAdmin):
     list_display = ('id', 'title', 'release_year', 'rating', 'is_published', 'creator')
     list_filter = ('is_published', 'category', 'release_year')
-    search_fields = ('title', 'discription', 'history_relise')
+    search_fields = ('title', 'discription', 'history_relise', 'screen_shot_1', 'screen_shot_2', 'screen_shot_3', 'memory', 'platform')
 
 # не изменять данные 
     readonly_fields = ('time_create', 'time_update')
@@ -19,10 +19,10 @@ class GameAdmin(admin.ModelAdmin):
            'fields': ('title', 'description', 'poster',)
         }), 
         ('Данные о релизе', {
-           'fields': (('release_year', 'rating', 'history_relise' ),)
+           'fields': (('release_year', 'rating', 'history_relise', 'screen_shot_1', 'screen_shot_2', 'screen_shot_3' ),)
         }), 
         ('Связи', {
-           'fields': ('creator', 'category', )
+           'fields': ('creator', 'category', 'memory', 'platform' )
         }), 
         ('Статус', {
            'classes':('collapse',),

@@ -10,6 +10,7 @@ urlpatterns = [
     path('admin/', admin.site.urls), 
     path('game/<int:game_id>/', show_game, name='game'),
     path('about/', about, name='about'),
+    path('events/', events, name='events'),
     path('category/<int:category_id>/', category, name='category'),
     path('creator/<int:creator_id>/', creator_show, name='creator'),
     path('accounts/', include('django.contrib.auth.urls')),

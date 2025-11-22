@@ -15,7 +15,7 @@
 
         <p class="text-alic-b"> Насчитывает более: <span style="color: rgba(0, 255, 13, 0.712)"> {{ game_count }}</span> игр</p>
         <p class="text-alic-b"> Насчитывает более: <span style="color: rgba(0, 255, 13, 0.712)"> {{ creator_count }}</span> разработчиков </p>
-         <p class="text-alic-b"> Насчитывает более: <span style="color: rgba(0, 255, 13, 0.712)"> {{ creator_count }}</span> категорий </p>
+         <p class="text-alic-b"> Насчитывает более: <span style="color: rgba(0, 255, 13, 0.712)"> {{ category_count }}</span> категорий </p>
     </div>
 </section>
 
@@ -32,7 +32,11 @@
         <div class="creator-card">
             <div class="creator-poster">
                 <div class="creator-placeholder">
-                    <img class="poster-creator" src="{{ game.media.url }}" alt="Фото разработчика {{ game.poster}}">
+                    {% if creator.photo %}
+                        <img class="creator-game_i" src="{{ creator.photo.url }}" alt="Постер игры {{ creator.photo }}">
+                    {% else %}
+                        <img src="#" alt="Фото отсутствует">
+                    {% endif %} 
                 </div>
             </div>
             <div class=creator-info">

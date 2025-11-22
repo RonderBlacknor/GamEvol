@@ -58,6 +58,12 @@ class Game(models.Model):
         blank=True, 
         null=True
     )
+    platform = models.TextField(blank=True, null=True)
+    memory = models.TextField(blank=True, null=True)
+    screen_shot_1 = models.ImageField(upload_to="poster/", blank=True, null=True)
+    screen_shot_2 = models.ImageField(upload_to="poster/", blank=True, null=True)
+    screen_shot_3 = models.ImageField(upload_to="poster/", blank=True, null=True)
+
     creator = models.ForeignKey(Creator, on_delete=models.PROTECT, null=True, related_name='creator_game')
     category = models.ManyToManyField(Category, related_name='Game', blank=True)
     character = models.ManyToManyField(Character, related_name='Game', verbose_name='Персонажи')

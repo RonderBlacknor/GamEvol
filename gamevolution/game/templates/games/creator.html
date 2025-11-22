@@ -5,13 +5,47 @@
 <section class="container-game-creators-card">
     <div class="container-game-creators">
         <div class="block-header-content">
-            <div class="avatar_creators"> {{ creator.photo }} </div>
+            <div class="avatar_creators">                     
+                {% if creator.photo %}
+                    <img class="creator-game" src="{{ creator.photo.url }}" alt="Постер игры {{ creator.photo }}">
+                {% else %}
+                    <img src="#" alt="Фото отсутствует">
+                {% endif %} 
+            </div>
         </div>
         <div class="content-creators"> 
             <div class="name-creators-and-first"> {{ creator.first_name }} {{ creator.last_name }} </div>
             <div class="birthday-creator"> {{ creator.birth_date }}</div>
             <div class="biografy-creator"> {{ creator.biography }} </div>
         </div>
+    </div>
+</section>
+
+<div class="container-category">
+    <div class="sections-name-category"> Игры разработчика: </div>
+</div>
+
+<section class="game-section"> 
+
+    <div class="game-grid_container">
+        {% for game in creator_filters %}
+
+        <div class="game-card">
+            <div class="game-poster">
+                <div class="game-placeholder"> 
+                    {% if game.poster %}
+                        <img class="poster-game" src="{{ game.poster.url }}" alt="Постер игры {{ game.poster }}">
+                    {% else %}
+                        <img src="#" alt="Фото отсутствует">
+                    {% endif %}
+                </div>
+            </div>
+            <div class=game-info">
+                <h3 class="game-title">{{ game.title|truncatewords:3  }}</h3>
+                <a href="{{ game.get_absolute_url }} " class="btn-details"> Подробнее </a>
+            </div>
+        </div>
+        {% endfor %}
     </div>
 </section>
 {% endblock content %}
